@@ -1,0 +1,36 @@
+<h1 class="text-2xl font-bold mb-4">
+  Add Match - <%= @tournament.name %>
+</h1>
+
+<div class="bg-white p-6 rounded shadow max-w-md">
+
+<%= form_with model: [@tournament, @match] do |f| %>
+
+  <% if @match.errors.any? %>
+    <div class="bg-red-100 text-red-700 p-2 mb-3 rounded">
+      <%= @match.errors.full_messages.join(", ") %>
+    </div>
+  <% end %>
+
+  <div class="mb-4">
+    <%= f.label :winner, class: "block font-semibold mb-1" %>
+    <%= f.collection_select :winner_id, @players, :id, :name,
+        {}, class: "w-full border p-2 rounded" %>
+  </div>
+
+  <div class="mb-4">
+    <%= f.label :loser, class: "block font-semibold mb-1" %>
+    <%= f.collection_select :loser_id, @players, :id, :name,
+        {}, class: "w-full border p-2 rounded" %>
+  </div>
+
+  <p class="text-sm text-gray-500 mb-4">
+    Note: Winner and loser must be different players.
+  </p>
+
+  <%= f.submit "Save Match",
+      class: "bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded w-full" %>
+
+<% end %>
+
+</div>

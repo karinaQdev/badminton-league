@@ -1,0 +1,9 @@
+one:
+  tournament: one
+  winner: one
+  loser: two
+
+two:
+  tournament: one
+  winner: two
+  loser: one

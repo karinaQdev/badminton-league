@@ -1,0 +1,6 @@
+<nav class="space-y-2">
+  <%= link_to raw("#{hero_icon 'home'} Dashboard"), root_path, class: "block px-3 py-2 rounded hover:bg-gray-700 #{'bg-gray-700' if current_page?(root_path)}" %>
+  <%= link_to raw("#{hero_icon 'players'} Players"), players_path, class: "block px-3 py-2 rounded hover:bg-gray-700 #{'bg-gray-700' if current_page?(players_path)}" %>
+  <%= link_to raw("#{hero_icon 'tournaments'} Tournaments"), tournaments_path, class: "block px-3 py-2 rounded hover:bg-gray-700 #{'bg-gray-700' if current_page?(tournaments_path)}" %>
+  <%= link_to raw("#{hero_icon 'trophy'} Leaderboard"), leaderboard_path, class: "block px-3 py-2 rounded hover:bg-gray-700 #{'bg-gray-700' if current_page?(leaderboard_path)}" %>
+</nav>

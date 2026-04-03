@@ -1,0 +1,57 @@
+<div class="mb-6">
+  <h1 class="text-3xl font-bold flex items-center">
+    <%= hero_icon "trophy", class: "w-8 h-8 mr-3 text-yellow-500" %> Leaderboard
+  </h1>
+  <p class="text-gray-500 mt-1">Ranking the league's top performers based on total wins.</p>
+</div>
+
+<% if @players.blank? %>
+  <div class="bg-white p-12 rounded-xl shadow-sm border border-gray-100 text-center">
+    <div class="bg-gray-50 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+      <%= hero_icon "players", class: "w-8 h-8 text-gray-300" %>
+    </div>
+    <p class="text-gray-500 mb-4 text-lg">No players or matches recorded yet.</p>
+    <%= link_to new_player_path, class: "inline-flex items-center text-blue-600 font-semibold hover:text-blue-800 transition" do %>
+      <%= hero_icon "plus", class: "w-5 h-5 mr-1" %> Add your first player
+    <% end %>
+  </div>
+<% else %>
+  <div class="bg-white rounded-xl shadow-sm overflow-hidden border border-gray-100 mb-8">
+    <table class="w-full text-center">
+      <thead class="bg-gray-50 text-xs text-gray-500 uppercase tracking-wider">
+        <tr>
+          <th class="p-4 font-semibold w-24">Rank</th>
+          <th class="p-4 font-semibold text-left">Player</th>
+          <th class="p-4 font-semibold text-green-600">Wins</th>
+          <th class="p-4 font-semibold text-red-600">Losses</th>
+          <th class="p-4 font-semibold">Win Rate</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-gray-100">
+        <% @players.each_with_index do |player, i| %>
+          <tr class="<%= 'bg-yellow-50/30' if i < 3 %> hover:bg-gray-50 transition">
+            <td class="p-4">
+              <% if i < 3 %>
+                <span class="inline-flex items-center justify-center w-8 h-8 rounded-full <%= i == 0 ? 'bg-yellow-400 text-white' : (i == 1 ? 'bg-gray-300 text-gray-700' : 'bg-orange-300 text-white') %> font-bold">
+                  <%= i + 1 %>
+                </span>
+              <% else %>
+                <span class="text-gray-500 font-medium"><%= i + 1 %></span>
+              <% end %>
+            </td>
+            <td class="p-4 text-left">
+              <span class="font-bold text-gray-900"><%= player.name %></span>
+            </td>
+            <td class="p-4 font-bold text-green-600"><%= player.win_count %></td>
+            <td class="p-4 font-bold text-red-600"><%= player.loss_count %></td>
+            <td class="p-4">
+              <div class="flex items-center justify-center">
+                <span class="text-sm font-semibold text-gray-700"><%= player.win_rate %>%</span>
+              </div>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+<% end %>

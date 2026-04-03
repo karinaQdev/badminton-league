@@ -1,0 +1,73 @@
+<div class="mb-8">
+  <h1 class="text-3xl font-bold flex items-center text-gray-800">
+    <%= hero_icon "home", class: "w-8 h-8 mr-3 text-blue-500" %> Dashboard
+  </h1>
+  <p class="text-gray-500 mt-1">Overview of your league's activity and statistics.</p>
+</div>
+
+<!-- Stats cards -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+  <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 hover:shadow-md transition">
+    <div class="flex items-center justify-between">
+      <div>
+        <p class="text-gray-400 text-xs font-bold uppercase tracking-wider">Total Players</p>
+        <h2 class="text-3xl font-extrabold mt-1 text-gray-800"><%= @players_count %></h2>
+      </div>
+      <div class="bg-blue-50 p-3 rounded-xl">
+        <%= hero_icon "players", class: "w-6 h-6 text-blue-500" %>
+      </div>
+    </div>
+  </div>
+
+  <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 hover:shadow-md transition">
+    <div class="flex items-center justify-between">
+      <div>
+        <p class="text-gray-400 text-xs font-bold uppercase tracking-wider">Tournaments</p>
+        <h2 class="text-3xl font-extrabold mt-1 text-gray-800"><%= @tournaments_count %></h2>
+      </div>
+      <div class="bg-purple-50 p-3 rounded-xl">
+        <%= hero_icon "tournaments", class: "w-6 h-6 text-purple-500" %>
+      </div>
+    </div>
+  </div>
+
+  <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 hover:shadow-md transition">
+    <div class="flex items-center justify-between">
+      <div>
+        <p class="text-gray-400 text-xs font-bold uppercase tracking-wider">Matches Played</p>
+        <h2 class="text-3xl font-extrabold mt-1 text-gray-800"><%= @matches_count %></h2>
+      </div>
+      <div class="bg-green-50 p-3 rounded-xl">
+        <%= hero_icon "league", class: "w-6 h-6 text-green-500" %>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Recent Winners Section -->
+<div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100">
+  <div class="flex items-center justify-between mb-8">
+    <div class="flex items-center">
+      <%= hero_icon "trophy", class: "w-6 h-6 mr-2 text-yellow-500 font-bold" %>
+      <h2 class="text-xl font-bold text-gray-800 tracking-tight">Recent Tournament Winners</h2>
+    </div>
+    <%= link_to tournaments_path, class: "text-blue-600 font-semibold text-sm hover:underline flex items-center group" do %>
+      View All
+      <svg class="w-4 h-4 ml-1 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+      </svg>
+    <% end %>
+  </div>
+
+  <% if @recent_tournaments.any? %>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <% @recent_tournaments.each do |t| %>
+        <%= render partial: "tournaments/tournament_card", locals: { tournament: t } %>
+      <% end %>
+    </div>
+  <% else %>
+    <div class="py-12 border-2 border-dashed border-gray-100 rounded-xl text-center">
+      <p class="text-gray-400">No tournaments available yet. Create one to see winners here!</p>
+    </div>
+  <% end %>
+</div>

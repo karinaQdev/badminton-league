@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title><%= content_for(:title) || "Badminton League" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <%= yield :head %>
+
+    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+
+  <body class="bg-gray-100">
+
+    <div class="flex min-h-screen">
+
+      <!-- ✅ Sidebar -->
+      <div class="w-64 bg-gray-900 text-white p-5">
+
+        <h2 class="text-xl font-bold mb-6"><%= hero_icon "league", class: "inline w-6 h-6 mr-2" %>League</h2>
+
+        <ul class="space-y-2">
+
+        <%= render 'shared/sidebar' %>
+      </div>
+
+      <!-- ✅ Main Content -->
+      <div class="flex-1 p-6">
+
+        <!-- Flash Messages -->
+        <% if notice %>
+          <div class="bg-green-100 text-green-700 p-3 rounded mb-4">
+            <%= notice %>
+          </div>
+        <% end %>
+
+        <% if alert %>
+          <div class="bg-red-100 text-red-700 p-3 rounded mb-4">
+            <%= alert %>
+          </div>
+        <% end %>
+
+        <!-- Page Content -->
+        <%= yield %>
+
+      </div>
+
+    </div>
+
+  </body>
+</html>

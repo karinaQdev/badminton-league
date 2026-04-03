@@ -1,0 +1,18 @@
+<div class="flex justify-between items-center mb-6">
+  <h1 class="text-2xl font-bold flex items-center">
+    <%= hero_icon "tournaments", class: "w-7 h-7 mr-2" %> Tournaments
+  </h1>
+  <%= link_to new_tournament_path, class: "bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg flex items-center shadow-sm transition" do %>
+    <%= hero_icon "plus", class: "w-5 h-5 mr-1" %> Create Tournament
+  <% end %>
+</div>
+
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+  <% if @tournaments.empty? %>
+    <div class="col-span-full bg-white p-8 rounded-lg shadow text-center text-gray-500">
+      <p class="mb-2">No tournaments available. Let's create one!</p>
+    </div>
+  <% else %>
+    <%= render partial: "tournament_card", collection: @tournaments, as: :tournament %>
+  <% end %>
+</div>
